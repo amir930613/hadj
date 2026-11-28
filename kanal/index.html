@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Арабский с Хавой</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="brand">
+    <span class="logo ar" lang="ar" aria-hidden="true">ع</span>
+    <span class="brand__name">Арабский с Хавой</span>
+  </div>
+  <button class="icon-btn" type="button" data-go="help" aria-label="Помощь">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2.2-2.4 3.6"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg>
+  </button>
+</header>
+
+<main class="screens">
+
+  <!-- ============ ГЛАВНАЯ ============ -->
+  <section class="screen is-active" id="home" aria-label="Главная">
+    <p class="hello" id="hello">Ассаляму алейкум!</p>
+
+    <div class="status">
+      <div class="status__row">
+        <span class="status__dot" aria-hidden="true"></span>
+        <span class="status__label">Подписка не оформлена</span>
+      </div>
+      <p class="status__text">Оформите подписку, и мы пришлём ссылку на закрытый канал с уроками.</p>
+      <button class="btn" type="button" data-go="plans">Выбрать тариф</button>
+    </div>
+
+    <article class="phrase" aria-label="Фраза дня">
+      <div class="phrase__top">
+        <h2 class="h-small">Фраза дня</h2>
+        <span class="phrase__tag" id="ph-tag"></span>
+      </div>
+      <p class="phrase__ar ar" lang="ar" id="ph-ar"></p>
+      <p class="phrase__tr" id="ph-tr"></p>
+      <p class="phrase__ru" id="ph-ru"></p>
+      <button class="play" type="button" id="ph-play">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/></svg>
+        Послушать
+      </button>
+    </article>
+
+    <h2><span class="star" aria-hidden="true"></span>Чему вы научитесь</h2>
+    <div class="topics">
+      <button class="topic" type="button" data-go="inside" data-anchor="t-read"><span class="topic__ar ar" lang="ar">حُرُوف</span><span>Читать по-арабски</span></button>
+      <button class="topic" type="button" data-go="inside" data-anchor="t-talk"><span class="topic__ar ar" lang="ar">كَلَام</span><span>Говорить</span></button>
+      <button class="topic" type="button" data-go="inside" data-anchor="t-ayat"><span class="topic__ar ar" lang="ar">آيَات</span><span>Аяты с переводом</span></button>
+      <button class="topic" type="button" data-go="inside" data-anchor="t-dua"><span class="topic__ar ar" lang="ar">دُعَاء</span><span>Дуа</span></button>
+      <button class="topic" type="button" data-go="inside" data-anchor="t-salah"><span class="topic__ar ar" lang="ar">صَلَاة</span><span>Намаз</span></button>
+      <button class="topic" type="button" data-go="inside" data-anchor="t-hajj"><span class="topic__ar ar" lang="ar">حَجّ</span><span>Хадж и умра</span></button>
+    </div>
+
+    <figure class="arch">
+      <span class="arch__ring" aria-hidden="true"></span>
+      <img src="assets/img/hero.jpg" alt="Кааба на закате" width="720" height="900" loading="lazy">
+    </figure>
+    <p class="quote">Хочется, чтобы вы читали молитву и понимали каждое слово, которое произносите.</p>
+    <p class="quote__by">Хава, арабист</p>
+  </section>
+
+  <!-- ============ ЧТО ВНУТРИ ============ -->
+  <section class="screen" id="inside" aria-label="Что внутри">
+    <h1>Что внутри канала</h1>
+    <p class="lead">Арабский язык и основы ислама: от первой буквы до живой речи. Новая публикация каждый день.</p>
+
+    <h2><span class="star" aria-hidden="true"></span>Каждый день в канале</h2>
+    <ul class="formats">
+      <li><b>Видеоуроки</b><span>Хава объясняет тему спокойно и по шагам</span></li>
+      <li><b>Аудио</b><span>Каждая фраза, дуа и аят озвучены живым голосом</span></li>
+      <li><b>Кружки</b><span>Короткие видео: слово дня, правило, ответ на вопрос</span></li>
+      <li><b>PDF</b><span>Тексты с огласовками, транскрипцией и переводом</span></li>
+    </ul>
+
+    <h2><span class="star" aria-hidden="true"></span>Темы</h2>
+    <div class="blocks">
+      <article class="block" id="t-read">
+        <span class="block__ar ar" lang="ar">حُرُوف</span>
+        <h3>Алфавит и чтение</h3>
+        <p>28 букв, огласовки, сукун и шадда. Отдельно разбираем звуки, которых нет в русском: <span class="ar" lang="ar">ع ح ق</span>. Вы читаете сами, без транслитерации на бумажке.</p>
+      </article>
+      <article class="block" id="t-talk">
+        <span class="block__ar ar" lang="ar">كَلَام</span>
+        <h3>Разговорный арабский</h3>
+        <p>Поздороваться и познакомиться, спросить дорогу, объясниться в отеле, такси, аптеке и на рынке. К каждой фразе есть аудио.</p>
+      </article>
+      <article class="block" id="t-ayat">
+        <span class="block__ar ar" lang="ar">آيَات</span>
+        <h3>Аяты с полным переводом</h3>
+        <p>Разбор по словам, правильное чтение и смысл. Вы понимаете, что читаете, а не заучиваете звуки.</p>
+      </article>
+      <article class="block" id="t-dua">
+        <span class="block__ar ar" lang="ar">دُعَاء</span>
+        <h3>Дуа</h3>
+        <p>Дуа на каждый день: утром и вечером, перед едой, в дороге, при входе в мечеть. Текст, перевод и аудио.</p>
+      </article>
+      <article class="block" id="t-salah">
+        <span class="block__ar ar" lang="ar">صَلَاة</span>
+        <h3>Намаз</h3>
+        <p>Что мы читаем в намазе, слово за словом, и что это значит.</p>
+      </article>
+      <article class="block" id="t-hajj">
+        <span class="block__ar ar" lang="ar">حَجّ</span>
+        <h3>Хадж и умра</h3>
+        <p>Ихрам и намерение, таваф, саи, Арафат, Муздалифа и Мина. Талбия, дуа обрядов и аяты, которые звучат в пути.</p>
+        <p class="words ar" lang="ar">لَبَّيْكَ · إِحْرَام · طَوَاف · سَعْي · عَرَفَات · زَمْزَم</p>
+      </article>
+    </div>
+
+    <h2><span class="star" aria-hidden="true"></span>Как учиться</h2>
+    <ol class="steps">
+      <li><b>Смотрите урок</b><span>Видео или кружок с новой темой.</span></li>
+      <li><b>Повторяете вслух</b><span>По PDF с огласовками и за аудио, понемногу каждый день.</span></li>
+      <li><b>Возвращаетесь к материалам</b><span>Все публикации остаются в канале, пока действует подписка.</span></li>
+    </ol>
+
+    <div class="author">
+      <span class="author__ar ar" lang="ar">حَوَّاء</span>
+      <div>
+        <h3>Хава Цечоева</h3>
+        <p>Арабист, автор курса «Арабский для паломников». В Instagram — @khava.tsechoeva.</p>
+      </div>
+    </div>
+
+    <button class="btn btn--wide" type="button" data-go="plans">Оформить подписку</button>
+  </section>
+
+  <!-- ============ ПОДПИСКА ============ -->
+  <section class="screen" id="plans" aria-label="Подписка">
+    <h1>Подписка</h1>
+    <p class="lead">Полный доступ к закрытому каналу на выбранный срок. Подписка на несколько месяцев выходит дешевле, чем платить каждый месяц.</p>
+
+    <div class="plans" id="plan-list" role="radiogroup" aria-label="Срок подписки"></div>
+
+    <div class="included">
+      <h2 class="h-small">Во всех тарифах</h2>
+      <ul>
+        <li>Все видеоуроки, аудио и кружки</li>
+        <li>PDF с огласовками, транскрипцией и переводом</li>
+        <li>Арабский, аяты, дуа, намаз, хадж и умра</li>
+        <li>Новая публикация каждый день</li>
+      </ul>
+    </div>
+
+    <div class="pay">
+      <div class="pay__sum">
+        <span id="pay-name">3 месяца</span>
+        <b id="pay-price">4 900 ₽</b>
+      </div>
+      <button class="btn btn--wide" type="button" id="pay-btn">Оплатить 4 900 ₽</button>
+      <p class="pay__how">Картой или по СБП. После оплаты пришлём ссылку на закрытый канал.</p>
+    </div>
+  </section>
+
+  <!-- ============ ПРИГЛАСИТЬ ============ -->
+  <section class="screen" id="invite" aria-label="Пригласить">
+    <h1>Пригласить друга</h1>
+    <p class="lead">Учить арабский вместе легче. Отправьте ссылку тем, кто давно хотел начать: родным, подругам, тем, кто собирается в хадж.</p>
+
+    <div class="share">
+      <span class="share__ar ar" lang="ar">اِقْرَأْ</span>
+      <p class="share__note">«Читай» — первое слово Откровения.</p>
+      <button class="btn btn--wide" type="button" id="share-btn">Поделиться ссылкой</button>
+      <button class="btn btn--ghost btn--wide" type="button" id="copy-btn">Скопировать ссылку</button>
+    </div>
+  </section>
+
+  <!-- ============ ПОМОЩЬ ============ -->
+  <section class="screen" id="help" aria-label="Помощь">
+    <h1>Помощь</h1>
+
+    <div class="faq">
+      <details>
+        <summary>Нужно ли знать арабский заранее?</summary>
+        <p>Нет. Начинаем с букв и огласовок, а если вы уже читаете, сразу переходите к аятам, дуа и разговорной речи.</p>
+      </details>
+      <details>
+        <summary>Как я получу доступ после оплаты?</summary>
+        <p>Мы пришлём вам в Telegram ссылку на закрытый канал.</p>
+      </details>
+      <details>
+        <summary>Что будет, когда срок подписки закончится?</summary>
+        <p>Доступ к каналу закроется. Продлить подписку можно здесь же, в разделе «Подписка».</p>
+      </details>
+      <details>
+        <summary>Как оплатить?</summary>
+        <p>Картой любого российского банка или по СБП. Если оплата не проходит, на минуту отключите VPN и попробуйте снова.</p>
+      </details>
+      <details>
+        <summary>Можно ли сменить тариф?</summary>
+        <p>Да. Напишите нам, и мы подскажем, как перейти на другой срок.</p>
+      </details>
+    </div>
+
+    <button class="btn btn--wide" type="button" id="support-btn">Написать в поддержку</button>
+  </section>
+
+</main>
+
+<nav class="tabs" aria-label="Разделы">
+  <button class="tab is-active" type="button" data-go="home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5v-5.5H9V20H4z"/></svg>Главная
+  </button>
+  <button class="tab" type="button" data-go="inside">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2-1.6-4.7-2-8-2v13c3.3 0 6 .4 8 2 2-1.6 4.7-2 8-2V5c-3.3 0-6 .4-8 2zM12 7v13"/></svg>Что внутри
+  </button>
+  <button class="tab" type="button" data-go="plans">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12.5" rx="2.5"/><path d="M3.5 10.5h17M7 15h3"/></svg>Подписка
+  </button>
+  <button class="tab" type="button" data-go="invite">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.7 5.5-4.7s4.9 1.7 5.5 4.7M16 6.2a3 3 0 0 1 0 5.6M17.5 14.6c1.6.6 2.7 2 3 4.4"/></svg>Пригласить
+  </button>
+  <button class="tab" type="button" data-go="help">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18.5V7a2.5 2.5 0 0 1 2.5-2.5h9A2.5 2.5 0 0 1 19 7v6.5a2.5 2.5 0 0 1-2.5 2.5H9.5z"/></svg>Помощь
+  </button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
