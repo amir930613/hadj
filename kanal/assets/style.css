@@ -170,6 +170,8 @@ h3 { font-size: 17px; font-weight: 600; margin: 0 0 4px; }
   color: rgba(245, 239, 228, .82); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
 }
 .status__cancel[hidden] { display: none; }
+.pay__extra { text-align: center; font-size: 14px; margin: 12px 0 0; }
+.pay__extra a { color: var(--ink-2); }
 .docs { text-align: center; font-size: 13.5px; color: var(--ink-2); margin: 18px 0 0; }
 
 /* Пригласить */

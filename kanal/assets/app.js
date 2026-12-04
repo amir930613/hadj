@@ -222,6 +222,13 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) load
 if (inTelegram) { try { tg.onEvent("activated", loadStatus); } catch (e) {} }
 loadStatus();
 
+/* ---------- Промокод и подарок — в боте ---------- */
+document.querySelectorAll("[data-bot]").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  if (!inTelegram) { toast("Откройте приложение через бота в Telegram"); return; }
+  openBot(a.dataset.bot);
+}));
+
 /* ---------- Документы ---------- */
 document.querySelectorAll("[data-doc]").forEach(a => a.addEventListener("click", e => {
   e.preventDefault();
@@ -232,14 +239,16 @@ document.querySelectorAll("[data-doc]").forEach(a => a.addEventListener("click",
 
 /* ---------- Пригласить ---------- */
 const shareText = "Учу арабский с Хавой: чтение, аяты с переводом, дуа, намаз. Присоединяйся!";
+// личная ссылка: за друга, который оплатит подписку, бот добавит +7 дней
+const myLink = () => CONFIG.botLink + (user && user.id ? "?start=ref_" + user.id : "");
 $("#share-btn").addEventListener("click", () => {
   if (!CONFIG.botLink) { toast("Ссылка на бота ещё не добавлена"); return; }
-  openLink("https://t.me/share/url?url=" + encodeURIComponent(CONFIG.botLink) + "&text=" + encodeURIComponent(shareText));
+  openLink("https://t.me/share/url?url=" + encodeURIComponent(myLink()) + "&text=" + encodeURIComponent(shareText));
 });
 $("#copy-btn").addEventListener("click", async () => {
   if (!CONFIG.botLink) { toast("Ссылка на бота ещё не добавлена"); return; }
-  try { await navigator.clipboard.writeText(CONFIG.botLink); toast("Ссылка скопирована"); }
-  catch (e) { toast(CONFIG.botLink); }
+  try { await navigator.clipboard.writeText(myLink()); toast("Ссылка скопирована"); }
+  catch (e) { toast(myLink()); }
 });
 
 /* ---------- Поддержка ---------- */
