@@ -147,6 +147,7 @@ $("#pay-btn").addEventListener("click", async () => {
       consents: { offer: true, pd: true, autopay: $("#c-auto").checked }
     });
     tg.openLink(url);
+    waitForPayment();
   } catch (e) {
     toast(e.message);
   } finally {
@@ -157,16 +158,28 @@ renderPlans(); updatePay();
 
 /* ---------- Статус подписки ---------- */
 async function loadStatus() {
-  if (!canUseApi()) return;
+  if (!canUseApi()) return false;
   let s;
-  try { s = await api("/api/me"); } catch (e) { return; }
-  if (!s.active) return;
+  try { s = await api("/api/me"); } catch (e) { return false; }
+  if (!s.active) return false;
   $("#st-label").textContent = "Подписка активна";
   $("#st-text").textContent = "Тариф «" + s.plan + "», доступ до " + s.until + ". " +
     (s.autopay ? "Автопродление включено: " + s.until + " спишем " + money(s.price) + "."
                : "Автопродление выключено, списаний не будет.");
   $("#st-btn").textContent = "Продлить заранее";
   $("#st-cancel").hidden = !s.autopay;
+  return true;
+}
+// После перехода на оплату приложение остаётся открытым в фоне, и на Android
+// оно не узнаёт о возвращении пользователя. Поэтому несколько минут спрашиваем сервер сами.
+let payWatch;
+function waitForPayment() {
+  clearInterval(payWatch);
+  const started = Date.now();
+  payWatch = setInterval(async () => {
+    if (Date.now() - started > 5 * 60 * 1000) { clearInterval(payWatch); return; }
+    if (await loadStatus()) { clearInterval(payWatch); go("home"); toast("Оплата прошла, подписка активна"); }
+  }, 4000);
 }
 $("#st-cancel").addEventListener("click", () => {
   tg.showConfirm("Отключить автопродление? Деньги больше списываться не будут, доступ останется до конца оплаченного срока.", async ok => {
@@ -176,6 +189,7 @@ $("#st-cancel").addEventListener("click", () => {
   });
 });
 document.addEventListener("visibilitychange", () => { if (!document.hidden) loadStatus(); });
+if (inTelegram) { try { tg.onEvent("activated", loadStatus); } catch (e) {} }
 loadStatus();
 
 /* ---------- Документы ---------- */
