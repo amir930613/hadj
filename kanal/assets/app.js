@@ -121,17 +121,25 @@ function updatePayButton() {
 ["#c-offer", "#c-pd"].forEach(id => $(id).addEventListener("change", updatePayButton));
 
 /* ---------- Сервер бота ---------- */
+// Сервер может быть недоступен, например у человека включён VPN. Тогда помечаем ошибку
+// как сетевую, и приложение отправляет человека в бота: бот работает через Telegram.
+class NetError extends Error {}
 async function api(path, body = {}) {
-  const r = await fetch(CONFIG.api.replace(/\/+$/, "") + path, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(Object.assign({}, body, { initData: tg.initData }))
-  });
+  let r;
+  try {
+    r = await fetch(CONFIG.api.replace(/\/+$/, "") + path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(Object.assign({}, body, { initData: tg.initData })),
+      signal: AbortSignal.timeout ? AbortSignal.timeout(10000) : undefined
+    });
+  } catch (e) { throw new NetError("Нет связи с сервером"); }
   const data = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(data.error || "Сервер не отвечает, попробуйте позже");
   return data;
 }
 const canUseApi = () => inTelegram && !!CONFIG.api;
+const openBot = start => tg.openTelegramLink(CONFIG.botLink + "?start=" + start);
 
 $("#pay-btn").addEventListener("click", async () => {
   if (!inTelegram) { toast("Откройте приложение через бота в Telegram"); return; }
@@ -149,7 +157,10 @@ $("#pay-btn").addEventListener("click", async () => {
     tg.openLink(url);
     waitForPayment();
   } catch (e) {
-    toast(e.message);
+    if (e instanceof NetError) {
+      toast("Продолжим оплату в боте");
+      openBot("pay_" + current + ($("#c-auto").checked ? "_a" : ""));
+    } else toast(e.message);
   } finally {
     btn.textContent = label; updatePayButton();
   }
@@ -157,11 +168,29 @@ $("#pay-btn").addEventListener("click", async () => {
 renderPlans(); updatePay();
 
 /* ---------- Статус подписки ---------- */
+const stDefaultText = $("#st-text").textContent;
 async function loadStatus() {
   if (!canUseApi()) return false;
   let s;
-  try { s = await api("/api/me"); } catch (e) { return false; }
-  if (!s.active) return false;
+  try { s = await api("/api/me"); } catch (e) {
+    if (e instanceof NetError) {
+      $("#st-label").textContent = "Не удалось проверить подписку";
+      $("#st-text").textContent = "Нет связи с сервером. Если включён VPN, выключите его и откройте приложение заново, " +
+        "или посмотрите подписку в боте.";
+      $("#st-cancel").textContent = "Открыть подписку в боте";
+      $("#st-cancel").dataset.mode = "bot";
+      $("#st-cancel").hidden = false;
+    }
+    return false;
+  }
+  $("#st-cancel").textContent = "Отменить автопродление";
+  $("#st-cancel").dataset.mode = "";
+  if (!s.active) {
+    $("#st-label").textContent = "Подписка не оформлена";
+    $("#st-text").textContent = stDefaultText;
+    $("#st-cancel").hidden = true;
+    return false;
+  }
   $("#st-label").textContent = "Подписка активна";
   $("#st-text").textContent = "Тариф «" + s.plan + "», доступ до " + s.until + ". " +
     (s.autopay ? "Автопродление включено: " + s.until + " спишем " + money(s.price) + "."
@@ -182,6 +211,7 @@ function waitForPayment() {
   }, 4000);
 }
 $("#st-cancel").addEventListener("click", () => {
+  if ($("#st-cancel").dataset.mode === "bot") { openBot("status"); return; }
   tg.showConfirm("Отключить автопродление? Деньги больше списываться не будут, доступ останется до конца оплаченного срока.", async ok => {
     if (!ok) return;
     try { await api("/api/cancel"); toast("Автопродление отключено"); loadStatus(); }
