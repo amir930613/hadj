@@ -2,11 +2,11 @@
 const CONFIG = {
   api: "https://5-129-220-104.sslip.io",  // адрес сервера бота (PUBLIC_URL из .env)
   docs: {       // ссылки на опубликованные документы
-    offer: "",
-    privacy: "",
-    consent: ""
+    offer: "https://amir930613.github.io/hadj/kanal/offer.html",
+    privacy: "https://amir930613.github.io/hadj/kanal/privacy.html",
+    consent: "https://amir930613.github.io/hadj/kanal/consent.html"
   },
-  contact: "",  // ник поддержки в Telegram без @
+  contact: "arabia_sahla_support",  // ник поддержки в Telegram без @
   botLink: "https://t.me/arabia_sahla_bot",  // ссылка на бота
   defaultPlan: "m3"
 };
@@ -121,17 +121,25 @@ function updatePayButton() {
 ["#c-offer", "#c-pd"].forEach(id => $(id).addEventListener("change", updatePayButton));
 
 /* ---------- Сервер бота ---------- */
+// Сервер может быть недоступен, например у человека включён VPN. Тогда помечаем ошибку
+// как сетевую, и приложение отправляет человека в бота: бот работает через Telegram.
+class NetError extends Error {}
 async function api(path, body = {}) {
-  const r = await fetch(CONFIG.api.replace(/\/+$/, "") + path, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(Object.assign({}, body, { initData: tg.initData }))
-  });
+  let r;
+  try {
+    r = await fetch(CONFIG.api.replace(/\/+$/, "") + path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(Object.assign({}, body, { initData: tg.initData })),
+      signal: AbortSignal.timeout ? AbortSignal.timeout(10000) : undefined
+    });
+  } catch (e) { throw new NetError("Нет связи с сервером"); }
   const data = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(data.error || "Сервер не отвечает, попробуйте позже");
   return data;
 }
 const canUseApi = () => inTelegram && !!CONFIG.api;
+const openBot = start => tg.openTelegramLink(CONFIG.botLink + "?start=" + start);
 
 $("#pay-btn").addEventListener("click", async () => {
   if (!inTelegram) { toast("Откройте приложение через бота в Telegram"); return; }
@@ -147,8 +155,12 @@ $("#pay-btn").addEventListener("click", async () => {
       consents: { offer: true, pd: true, autopay: $("#c-auto").checked }
     });
     tg.openLink(url);
+    waitForPayment();
   } catch (e) {
-    toast(e.message);
+    if (e instanceof NetError) {
+      toast("Продолжим оплату в боте");
+      openBot("pay_" + current + ($("#c-auto").checked ? "_a" : ""));
+    } else toast(e.message);
   } finally {
     btn.textContent = label; updatePayButton();
   }
@@ -156,19 +168,50 @@ $("#pay-btn").addEventListener("click", async () => {
 renderPlans(); updatePay();
 
 /* ---------- Статус подписки ---------- */
+const stDefaultText = $("#st-text").textContent;
 async function loadStatus() {
-  if (!canUseApi()) return;
+  if (!canUseApi()) return false;
   let s;
-  try { s = await api("/api/me"); } catch (e) { return; }
-  if (!s.active) return;
+  try { s = await api("/api/me"); } catch (e) {
+    if (e instanceof NetError) {
+      $("#st-label").textContent = "Не удалось проверить подписку";
+      $("#st-text").textContent = "Нет связи с сервером. Если включён VPN, выключите его и откройте приложение заново, " +
+        "или посмотрите подписку в боте.";
+      $("#st-cancel").textContent = "Открыть подписку в боте";
+      $("#st-cancel").dataset.mode = "bot";
+      $("#st-cancel").hidden = false;
+    }
+    return false;
+  }
+  $("#st-cancel").textContent = "Отменить автопродление";
+  $("#st-cancel").dataset.mode = "";
+  if (!s.active) {
+    $("#st-label").textContent = "Подписка не оформлена";
+    $("#st-text").textContent = stDefaultText;
+    $("#st-cancel").hidden = true;
+    return false;
+  }
   $("#st-label").textContent = "Подписка активна";
   $("#st-text").textContent = "Тариф «" + s.plan + "», доступ до " + s.until + ". " +
     (s.autopay ? "Автопродление включено: " + s.until + " спишем " + money(s.price) + "."
                : "Автопродление выключено, списаний не будет.");
   $("#st-btn").textContent = "Продлить заранее";
   $("#st-cancel").hidden = !s.autopay;
+  return true;
+}
+// После перехода на оплату приложение остаётся открытым в фоне, и на Android
+// оно не узнаёт о возвращении пользователя. Поэтому несколько минут спрашиваем сервер сами.
+let payWatch;
+function waitForPayment() {
+  clearInterval(payWatch);
+  const started = Date.now();
+  payWatch = setInterval(async () => {
+    if (Date.now() - started > 5 * 60 * 1000) { clearInterval(payWatch); return; }
+    if (await loadStatus()) { clearInterval(payWatch); go("home"); toast("Оплата прошла, подписка активна"); }
+  }, 4000);
 }
 $("#st-cancel").addEventListener("click", () => {
+  if ($("#st-cancel").dataset.mode === "bot") { openBot("status"); return; }
   tg.showConfirm("Отключить автопродление? Деньги больше списываться не будут, доступ останется до конца оплаченного срока.", async ok => {
     if (!ok) return;
     try { await api("/api/cancel"); toast("Автопродление отключено"); loadStatus(); }
@@ -176,7 +219,15 @@ $("#st-cancel").addEventListener("click", () => {
   });
 });
 document.addEventListener("visibilitychange", () => { if (!document.hidden) loadStatus(); });
+if (inTelegram) { try { tg.onEvent("activated", loadStatus); } catch (e) {} }
 loadStatus();
+
+/* ---------- Промокод и подарок — в боте ---------- */
+document.querySelectorAll("[data-bot]").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  if (!inTelegram) { toast("Откройте приложение через бота в Telegram"); return; }
+  openBot(a.dataset.bot);
+}));
 
 /* ---------- Документы ---------- */
 document.querySelectorAll("[data-doc]").forEach(a => a.addEventListener("click", e => {
@@ -188,14 +239,16 @@ document.querySelectorAll("[data-doc]").forEach(a => a.addEventListener("click",
 
 /* ---------- Пригласить ---------- */
 const shareText = "Учу арабский с Хавой: чтение, аяты с переводом, дуа, намаз. Присоединяйся!";
+// личная ссылка: за друга, который оплатит подписку, бот добавит +7 дней
+const myLink = () => CONFIG.botLink + (user && user.id ? "?start=ref_" + user.id : "");
 $("#share-btn").addEventListener("click", () => {
   if (!CONFIG.botLink) { toast("Ссылка на бота ещё не добавлена"); return; }
-  openLink("https://t.me/share/url?url=" + encodeURIComponent(CONFIG.botLink) + "&text=" + encodeURIComponent(shareText));
+  openLink("https://t.me/share/url?url=" + encodeURIComponent(myLink()) + "&text=" + encodeURIComponent(shareText));
 });
 $("#copy-btn").addEventListener("click", async () => {
   if (!CONFIG.botLink) { toast("Ссылка на бота ещё не добавлена"); return; }
-  try { await navigator.clipboard.writeText(CONFIG.botLink); toast("Ссылка скопирована"); }
-  catch (e) { toast(CONFIG.botLink); }
+  try { await navigator.clipboard.writeText(myLink()); toast("Ссылка скопирована"); }
+  catch (e) { toast(myLink()); }
 });
 
 /* ---------- Поддержка ---------- */
