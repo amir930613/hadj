@@ -2,11 +2,11 @@
 const CONFIG = {
   api: "https://5-129-220-104.sslip.io",  // адрес сервера бота (PUBLIC_URL из .env)
   docs: {       // ссылки на опубликованные документы
-    offer: "",
-    privacy: "",
-    consent: ""
+    offer: "https://amir930613.github.io/hadj/kanal/offer.html",
+    privacy: "https://amir930613.github.io/hadj/kanal/privacy.html",
+    consent: "https://amir930613.github.io/hadj/kanal/consent.html"
   },
-  contact: "",  // ник поддержки в Telegram без @
+  contact: "arabia_sahla_support",  // ник поддержки в Telegram без @
   botLink: "https://t.me/arabia_sahla_bot",  // ссылка на бота
   defaultPlan: "m3"
 };
