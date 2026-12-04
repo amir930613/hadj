@@ -1,564 +1,260 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Арабский для паломников — онлайн-курс Хавы к хаджу и умре</title>
-  <meta name="description" content="12 недель онлайн: арабский алфавит, дуа и аяты обрядов хаджа и умры, разговорные фразы для Мекки и Медины. Старт в январе 2027.">
-  <meta property="og:title" content="Арабский для паломников">
-  <meta property="og:description" content="Курс Хавы: читать, понимать дуа и объясняться в Мекке и Медине. 12 недель, старт в январе 2027.">
-  <meta property="og:image" content="assets/img/og.jpg">
-  <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#1F4D3A">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231F4D3A'/%3E%3Cg fill='%23D8C08F'%3E%3Crect x='7' y='7' width='10' height='10'/%3E%3Crect x='7' y='7' width='10' height='10' transform='rotate(45 12 12)'/%3E%3C/g%3E%3C/svg%3E">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Onest:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script>document.documentElement.classList.add('js')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Арабский с Хавой</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-star" viewBox="0 0 24 24"><g fill="currentColor"><rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/></g></symbol>
-  <symbol id="i-play" viewBox="0 0 16 16"><path fill="currentColor" d="M4 2.5v11a.5.5 0 0 0 .76.43l9-5.5a.5.5 0 0 0 0-.86l-9-5.5A.5.5 0 0 0 4 2.5Z"/></symbol>
-  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></symbol>
-</svg>
-
-<!-- ============ ШАПКА ============ -->
-<header class="nav" id="nav">
-  <div class="wrap nav__bar">
-    <a class="logo" href="#top" aria-label="Арабский для паломников — на главную">
-      <span class="logo__ar" lang="ar">لَبَّيْك</span>
-      <span class="logo__ru">Арабский<small>для паломников</small></span>
-    </a>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню"><span></span><span></span></button>
-    <ul class="nav__links" id="menu">
-      <li><a href="#inside">Курс</a></li>
-      <li><a href="#phrases">Фразы</a></li>
-      <li><a href="#program">Программа</a></li>
-      <li><a href="#plans">Тарифы</a></li>
-      <li><a href="#faq">Вопросы</a></li>
-      <li><a class="btn" href="#signup">Записаться</a></li>
-    </ul>
+<header class="bar">
+  <div class="brand">
+    <span class="logo ar" lang="ar" aria-hidden="true">ع</span>
+    <span class="brand__name">Арабский с Хавой</span>
   </div>
+  <button class="icon-btn" type="button" data-go="help" aria-label="Помощь">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2.2-2.4 3.6"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg>
+  </button>
 </header>
 
-<main id="top">
+<main class="screens">
 
-<!-- ============ 1. ПЕРВЫЙ ЭКРАН ============ -->
-<section class="hero">
-  <div class="wrap">
-    <div class="hero__grid">
-      <div>
-        <p class="eyebrow" data-reveal>Онлайн-курс Хавы · старт в январе 2027</p>
-        <p class="ar hero__talbiya" lang="ar" data-reveal style="--d:1">لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ</p>
-        <h1 class="hero__title" data-reveal style="--d:2">Арабский <em>для паломников</em></h1>
-        <p class="lead" data-reveal style="--d:3">За 12 недель вы научитесь читать арабские буквы, понимать дуа и аяты, которые звучат в хадж и умру, и объясняться в Мекке и Медине простыми фразами. Начинаем с нуля.</p>
-        <div class="hero__cta" data-reveal style="--d:4">
-          <a class="btn" href="#signup">Записаться на курс</a>
-          <a class="btn btn--ghost" href="#program">Смотреть программу</a>
-        </div>
-        <p class="hero__note" data-reveal style="--d:5">Базовый тариф — <b>20 000 ₽</b> за весь курс</p>
+  <!-- ============ ГЛАВНАЯ ============ -->
+  <section class="screen is-active" id="home" aria-label="Главная">
+    <p class="hello" id="hello">Ассаляму алейкум!</p>
+
+    <div class="status">
+      <div class="status__row">
+        <span class="status__dot" aria-hidden="true"></span>
+        <span class="status__label" id="st-label">Подписка не оформлена</span>
       </div>
+      <p class="status__text" id="st-text">Оформите подписку, и мы пришлём ссылку на закрытый канал с уроками.</p>
+      <button class="btn" type="button" data-go="plans" id="st-btn">Выбрать тариф</button>
+      <button class="status__cancel" type="button" id="st-cancel" hidden>Отменить автопродление</button>
+    </div>
 
-      <div class="hero__visual" data-reveal style="--d:2">
-        <span class="hero__ring" aria-hidden="true"></span>
-        <div class="arch hero__arch">
-          <img src="assets/img/hero.jpg" width="1120" height="1400" alt="Кааба через арку Заповедной мечети на закате" fetchpriority="high">
-        </div>
-        <div class="hero__badge">
-          <span class="ar" lang="ar">اِقْرَأْ</span>
-          <p><b>Икра — «Читай»</b>Первое слово Откровения. С него и начнём.</p>
-        </div>
+    <article class="phrase" aria-label="Фраза дня">
+      <div class="phrase__top">
+        <h2 class="h-small">Фраза дня</h2>
+        <span class="phrase__tag" id="ph-tag"></span>
       </div>
+      <p class="phrase__ar ar" lang="ar" id="ph-ar"></p>
+      <p class="phrase__tr" id="ph-tr"></p>
+      <p class="phrase__ru" id="ph-ru"></p>
+      <button class="play" type="button" id="ph-play">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/></svg>
+        Послушать
+      </button>
+    </article>
+
+    <h2><span class="star" aria-hidden="true"></span>Чему вы научитесь</h2>
+    <div class="topics">
+      <button class="topic" type="button" data-go="inside" data-anchor="t-read"><span class="topic__ar ar" lang="ar">حُرُوف</span><span>Читать по-арабски</span></button>
+      <button class="topic" type="button" data-go="inside" data-anchor="t-talk"><span class="topic__ar ar" lang="ar">كَلَام</span><span>Говорить</span></button>
+      <button class="topic" type="button" data-go="inside" data-anchor="t-ayat"><span class="topic__ar ar" lang="ar">آيَات</span><span>Аяты с переводом</span></button>
+      <button class="topic" type="button" data-go="inside" data-anchor="t-dua"><span class="topic__ar ar" lang="ar">دُعَاء</span><span>Дуа</span></button>
+      <button class="topic" type="button" data-go="inside" data-anchor="t-salah"><span class="topic__ar ar" lang="ar">صَلَاة</span><span>Намаз</span></button>
+      <button class="topic" type="button" data-go="inside" data-anchor="t-hajj"><span class="topic__ar ar" lang="ar">حَجّ</span><span>Хадж и умра</span></button>
     </div>
 
-    <ol class="steps">
-      <li data-reveal><span class="steps__n">1</span><h3>Слушаете урок</h3><p>Лекция в Zoom два раза в неделю. Запись остаётся у вас.</p></li>
-      <li data-reveal style="--d:1"><span class="steps__n">2</span><h3>Повторяете вслух</h3><p>Дуа, аяты и фразы — по тексту с огласовками и аудио.</p></li>
-      <li data-reveal style="--d:2"><span class="steps__n">3</span><h3>Отправляете аудио</h3><p>Записываете чтение, Хава слушает и поправляет произношение.</p></li>
-    </ol>
-  </div>
-</section>
-
-<!-- ============ 2. БЕГУЩАЯ СТРОКА ============ -->
-<div class="marquee" aria-label="Слова хаджа и умры">
-  <div class="marquee__track">
-    <div class="marquee__group">
-      <span class="marquee__item"><span class="ar" lang="ar">لَبَّيْكَ</span><span>Ляббайк</span></span><svg class="star"><use href="#i-star"/></svg>
-      <span class="marquee__item"><span class="ar" lang="ar">إِحْرَام</span><span>Ихрам</span></span><svg class="star"><use href="#i-star"/></svg>
-      <span class="marquee__item"><span class="ar" lang="ar">طَوَاف</span><span>Таваф</span></span><svg class="star"><use href="#i-star"/></svg>
-      <span class="marquee__item"><span class="ar" lang="ar">سَعْي</span><span>Саи</span></span><svg class="star"><use href="#i-star"/></svg>
-      <span class="marquee__item"><span class="ar" lang="ar">عَرَفَات</span><span>Арафат</span></span><svg class="star"><use href="#i-star"/></svg>
-      <span class="marquee__item"><span class="ar" lang="ar">مُزْدَلِفَة</span><span>Муздалифа</span></span><svg class="star"><use href="#i-star"/></svg>
-      <span class="marquee__item"><span class="ar" lang="ar">مِنَى</span><span>Мина</span></span><svg class="star"><use href="#i-star"/></svg>
-      <span class="marquee__item"><span class="ar" lang="ar">زَمْزَم</span><span>Замзам</span></span><svg class="star"><use href="#i-star"/></svg>
-      <span class="marquee__item"><span class="ar" lang="ar">تَلْبِيَة</span><span>Талбия</span></span><svg class="star"><use href="#i-star"/></svg>
-    </div>
-    <div class="marquee__group" aria-hidden="true">
-      <span class="marquee__item"><span class="ar" lang="ar">لَبَّيْكَ</span><span>Ляббайк</span></span><svg class="star"><use href="#i-star"/></svg>
-      <span class="marquee__item"><span class="ar" lang="ar">إِحْرَام</span><span>Ихрам</span></span><svg class="star"><use href="#i-star"/></svg>
-      <span class="marquee__item"><span class="ar" lang="ar">طَوَاف</span><span>Таваф</span></span><svg class="star"><use href="#i-star"/></svg>
-      <span class="marquee__item"><span class="ar" lang="ar">سَعْي</span><span>Саи</span></span><svg class="star"><use href="#i-star"/></svg>
-      <span class="marquee__item"><span class="ar" lang="ar">عَرَفَات</span><span>Арафат</span></span><svg class="star"><use href="#i-star"/></svg>
-      <span class="marquee__item"><span class="ar" lang="ar">مُزْدَلِفَة</span><span>Муздалифа</span></span><svg class="star"><use href="#i-star"/></svg>
-      <span class="marquee__item"><span class="ar" lang="ar">مِنَى</span><span>Мина</span></span><svg class="star"><use href="#i-star"/></svg>
-      <span class="marquee__item"><span class="ar" lang="ar">زَمْزَم</span><span>Замзам</span></span><svg class="star"><use href="#i-star"/></svg>
-      <span class="marquee__item"><span class="ar" lang="ar">تَلْبِيَة</span><span>Талбия</span></span><svg class="star"><use href="#i-star"/></svg>
-    </div>
-  </div>
-</div>
-
-<!-- ============ 3. ЧТО ВНУТРИ КУРСА ============ -->
-<section class="section" id="inside">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow" data-reveal>Что внутри курса</p>
-        <h2 class="h2" data-reveal style="--d:1">Четыре шага от&nbsp;буквы <em>до&nbsp;молитвы</em></h2>
-      </div>
-      <p class="lead" data-reveal style="--d:2">Сначала учимся читать, потом читаем то, что пригодится в пути. Без готовых транслитераций на бумажке: вы будете видеть арабский текст и понимать, что произносите.</p>
-    </div>
-
-    <div class="inside__grid">
-      <article class="card" data-reveal>
-        <div class="arch card__img"><img src="assets/img/card-alphabet.jpg" width="800" height="1000" alt="Золотая каллиграфия на покрывале Каабы" loading="lazy"></div>
-        <div class="card__top"><p class="card__n">01</p><p class="ar card__ar" lang="ar">حُرُوف</p></div>
-        <h3>Алфавит и чтение</h3>
-        <p>28 букв, огласовки и звуки, которых нет в русском: ع, ح, ق. К концу января вы сами читаете короткие слова.</p>
-      </article>
-      <article class="card" data-reveal style="--d:1">
-        <div class="arch card__img"><img src="assets/img/card-dua.jpg" width="1000" height="667" alt="Паломник поднимает руки в мольбе на горе Арафат" loading="lazy"></div>
-        <div class="card__top"><p class="card__n">02</p><p class="ar card__ar" lang="ar">دُعَاء</p></div>
-        <h3>Дуа обрядов</h3>
-        <p>Талбия, дуа в тавафе и на Сафе и Марве, мольбы дня Арафата. Читаете сами и понимаете каждое слово.</p>
-      </article>
-      <article class="card" data-reveal style="--d:2">
-        <div class="arch card__img"><img src="assets/img/card-ayat.jpg" width="667" height="1000" alt="Дверь Каабы и толпа паломников" loading="lazy"></div>
-        <div class="card__top"><p class="card__n">03</p><p class="ar card__ar" lang="ar">آيَات</p></div>
-        <h3>Аяты</h3>
-        <p>Аяты, которые читают во время хаджа и умры: разбор по словам, правильное чтение и смысл.</p>
-      </article>
-      <article class="card" data-reveal style="--d:3">
-        <div class="arch card__img"><img src="assets/img/card-phrases.jpg" width="1000" height="750" alt="Мечеть Пророка в Медине с зелёным куполом" loading="lazy"></div>
-        <div class="card__top"><p class="card__n">04</p><p class="ar card__ar" lang="ar">كَلَام</p></div>
-        <h3>Разговорные фразы</h3>
-        <p>Поздороваться, спросить дорогу, объясниться в отеле, такси, аптеке и на рынке.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 4. ПОПРОБУЙТЕ СЕЙЧАС ============ -->
-<section class="section phrases" id="phrases">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow" data-reveal>Попробуйте прямо сейчас</p>
-        <h2 class="h2" data-reveal style="--d:1">Восемь фраз, <em>которые пригодятся</em> в&nbsp;пути</h2>
-      </div>
-      <p class="lead" data-reveal style="--d:2">Нажмите ▶, чтобы услышать фразу. На курсе таких фраз и дуа будут десятки, и к каждой есть аудио от Хавы.</p>
-    </div>
-
-    <div class="chips" role="group" aria-label="Фильтр фраз">
-      <button class="chip" type="button" data-filter="all" aria-pressed="true">Все</button>
-      <button class="chip" type="button" data-filter="rite" aria-pressed="false">В обрядах</button>
-      <button class="chip" type="button" data-filter="city" aria-pressed="false">В городе</button>
-    </div>
-
-    <div class="phrases__grid">
-      <article class="phrase" data-cat="rite">
-        <div class="phrase__head"><span class="phrase__tag">Обряды · ихрам</span><button class="play" type="button" aria-label="Послушать: Ляббайка Аллахумма ляббайк"><svg><use href="#i-play"/></svg></button></div>
-        <p class="ar phrase__ar" lang="ar">لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ</p>
-        <div><p class="phrase__tr">Ляббайка Аллахумма ляббайк</p><p class="phrase__ru">Вот я перед Тобой, о Аллах, вот я перед Тобой</p></div>
-      </article>
-      <article class="phrase phrase--long" data-cat="rite">
-        <div class="phrase__head"><span class="phrase__tag">Обряды · таваф</span><button class="play" type="button" aria-label="Послушать: Раббана атина"><svg><use href="#i-play"/></svg></button></div>
-        <p class="ar phrase__ar" lang="ar">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</p>
-        <div><p class="phrase__tr">Раббана атина фид-дунья хасанатан ва филь-ахырати хасанатан ва кына ‘азабан-нар</p><p class="phrase__ru">Господь наш, даруй нам благо в этом мире и благо в Последней жизни и защити нас от мучений Огня</p><p class="phrase__ref">Сура «Аль-Бакара», 2:201</p></div>
-      </article>
-      <article class="phrase" data-cat="rite">
-        <div class="phrase__head"><span class="phrase__tag">Обряды · таваф</span><button class="play" type="button" aria-label="Послушать: Бисмиллях, Аллаху акбар"><svg><use href="#i-play"/></svg></button></div>
-        <p class="ar phrase__ar" lang="ar">بِسْمِ اللَّهِ، اللَّهُ أَكْبَرُ</p>
-        <div><p class="phrase__tr">Бисмилляхи, Аллаху акбар</p><p class="phrase__ru">С именем Аллаха, Аллах велик</p></div>
-      </article>
-      <article class="phrase" data-cat="city">
-        <div class="phrase__head"><span class="phrase__tag">Приветствие</span><button class="play" type="button" aria-label="Послушать: Ас-саляму алейкум"><svg><use href="#i-play"/></svg></button></div>
-        <p class="ar phrase__ar" lang="ar">السَّلَامُ عَلَيْكُمْ</p>
-        <div><p class="phrase__tr">Ас-саляму ‘алейкум</p><p class="phrase__ru">Мир вам</p></div>
-      </article>
-      <article class="phrase" data-cat="city">
-        <div class="phrase__head"><span class="phrase__tag">Вежливость</span><button class="play" type="button" aria-label="Послушать: Шукран джазилян"><svg><use href="#i-play"/></svg></button></div>
-        <p class="ar phrase__ar" lang="ar">شُكْرًا جَزِيلًا</p>
-        <div><p class="phrase__tr">Шукран джазилян</p><p class="phrase__ru">Большое спасибо</p></div>
-      </article>
-      <article class="phrase" data-cat="city">
-        <div class="phrase__head"><span class="phrase__tag">В мечети</span><button class="play" type="button" aria-label="Послушать: Айна баб аль-малик Фахд"><svg><use href="#i-play"/></svg></button></div>
-        <p class="ar phrase__ar" lang="ar">أَيْنَ بَابُ الْمَلِكِ فَهْد؟</p>
-        <div><p class="phrase__tr">Айна баб аль-Малик Фахд?</p><p class="phrase__ru">Где ворота короля Фахда?</p></div>
-      </article>
-      <article class="phrase" data-cat="city">
-        <div class="phrase__head"><span class="phrase__tag">На рынке</span><button class="play" type="button" aria-label="Послушать: Бикам хаза"><svg><use href="#i-play"/></svg></button></div>
-        <p class="ar phrase__ar" lang="ar">بِكَمْ هٰذَا؟</p>
-        <div><p class="phrase__tr">Бикам хаза?</p><p class="phrase__ru">Сколько это стоит?</p></div>
-      </article>
-      <article class="phrase" data-cat="city">
-        <div class="phrase__head"><span class="phrase__tag">Знакомство</span><button class="play" type="button" aria-label="Послушать: Ана мин Русия"><svg><use href="#i-play"/></svg></button></div>
-        <p class="ar phrase__ar" lang="ar">أَنَا مِنْ رُوسِيَا</p>
-        <div><p class="phrase__tr">Ана мин Русия</p><p class="phrase__ru">Я из России</p></div>
-      </article>
-    </div>
-
-    <p class="phrases__foot">Звук здесь — синтезированный голос вашего браузера, он звучит приблизительно. На курсе все тексты озвучены живым голосом, с правильными долготами и звуками.</p>
-  </div>
-</section>
-
-<!-- ============ 5. НЕДЕЛЯ НА КУРСЕ ============ -->
-<section class="section" id="week">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow" data-reveal>Неделя на курсе</p>
-        <h2 class="h2" data-reveal style="--d:1">Спокойный ритм, <em>который выдержит</em> работа и семья</h2>
-      </div>
-      <p class="lead" data-reveal style="--d:2">Две лекции, немного практики каждый день и обратная связь от преподавателя. Пропустили вживую — посмотрите в записи.</p>
-    </div>
-
-    <ul class="week__row">
-      <li class="week__day" data-reveal>
-        <div class="arch week__arch"><img src="assets/img/week-1.jpg" width="600" height="800" alt="Арки Мечети Пророка" loading="lazy"><span class="week__label">2 раза в неделю</span></div>
-        <h3>Лекция в Zoom</h3><p>Новая тема: буквы, дуа или фразы. Можно задать вопрос голосом.</p>
-      </li>
-      <li class="week__day" data-reveal style="--d:1">
-        <div class="arch week__arch"><img src="assets/img/week-2.jpg" width="534" height="800" alt="Минарет и зонты Мечети Пророка" loading="lazy"><span class="week__label">каждый день</span></div>
-        <h3>Практика вслух</h3><p>Повторяете за аудио и читаете по PDF понемногу каждый день.</p>
-      </li>
-      <li class="week__day" data-reveal style="--d:2">
-        <div class="arch week__arch"><img src="assets/img/week-3.jpg" width="450" height="800" alt="Минарет и фонарь ночью" loading="lazy"><span class="week__label">раз в неделю</span></div>
-        <h3>Аудио на проверку</h3><p>Записываете чтение в группу курса. Хава отвечает и поправляет.</p>
-      </li>
-      <li class="week__day" data-reveal style="--d:3">
-        <div class="arch week__arch"><img src="assets/img/week-4.jpg" width="600" height="800" alt="Вход в Мечеть Пророка" loading="lazy"><span class="week__label">всегда под рукой</span></div>
-        <h3>Записи и PDF</h3><p>Уроки, тексты с огласовками и переводом остаются у вас и после курса.</p>
-      </li>
-      <li class="week__day week__day--personal" data-reveal style="--d:4">
-        <div class="arch week__arch"><img src="assets/img/week-5.jpg" width="600" height="800" alt="Кааба и паломники в ихраме" loading="lazy"><span class="week__label">тариф «Личный»</span></div>
-        <h3>Живая встреча</h3><p>Раз в неделю в Zoom, 1,5–2 часа, группа до 20 человек. Хава слышит каждого.</p>
-      </li>
-    </ul>
-  </div>
-</section>
-
-<!-- ============ 6. ПРОГРАММА ============ -->
-<!-- ЧЕРНОВИК ПРОГРАММЫ: темы по неделям нужно сверить с Хавой -->
-<section class="section program" id="program">
-  <div class="wrap program__layout">
-    <aside class="program__aside">
-      <p class="eyebrow" data-reveal>Программа · январь — март 2027</p>
-      <h2 class="h2" data-reveal style="--d:1">12 недель, <em>одна тема</em> в&nbsp;неделю</h2>
-      <div class="arch program__photo" data-reveal style="--d:2"><img src="assets/img/program.jpg" width="1800" height="1200" alt="Кааба и паломники в Заповедной мечети" loading="lazy"></div>
-      <p class="lead" data-reveal style="--d:2;margin-top:22px">Месяц на чтение, месяц на дуа и обряды, месяц на аяты и живую речь. В конце — экзамен: читаете вслух и проходите короткий диалог.</p>
-    </aside>
-
-    <div>
-      <div class="month" data-reveal>
-        <h3 class="month__name">Январь — читаем</h3>
-        <ol class="lesson-list">
-          <li class="lesson"><span class="lesson__w">Неделя 1</span><div><h4>Буквы и звуки</h4><p>Алфавит, звуки, которых нет в русском, направление письма.</p></div><span class="ar" lang="ar">أ ب ت</span></li>
-          <li class="lesson"><span class="lesson__w">Неделя 2</span><div><h4>Огласовки</h4><p>Короткие и долгие гласные, сукун и шадда. Читаем первые слоги.</p></div><span class="ar" lang="ar">بَ بِ بُ</span></li>
-          <li class="lesson"><span class="lesson__w">Неделя 3</span><div><h4>Первые слова</h4><p>Читаем «Бисмиллях», такбир и тахлиль по слогам.</p></div><span class="ar" lang="ar">بِسْمِ</span></li>
-          <li class="lesson"><span class="lesson__w">Неделя 4</span><div><h4>Талбия</h4><p>Читаем и учим наизусть главные слова паломника.</p></div><span class="ar" lang="ar">لَبَّيْكَ</span></li>
-        </ol>
-      </div>
-      <div class="month" data-reveal>
-        <h3 class="month__name">Февраль — дуа и обряды</h3>
-        <ol class="lesson-list">
-          <li class="lesson"><span class="lesson__w">Неделя 5</span><div><h4>Ихрам и намерение</h4><p>Слова намерения для хаджа и умры, дуа при входе в мечеть.</p></div><span class="ar" lang="ar">إِحْرَام</span></li>
-          <li class="lesson"><span class="lesson__w">Неделя 6</span><div><h4>Таваф</h4><p>Что говорят у Чёрного камня и между углами Каабы.</p></div><span class="ar" lang="ar">طَوَاف</span></li>
-          <li class="lesson"><span class="lesson__w">Неделя 7</span><div><h4>Саи</h4><p>Аят о Сафе и Марве и дуа на холмах.</p></div><span class="ar" lang="ar">سَعْي</span></li>
-          <li class="lesson"><span class="lesson__w">Неделя 8</span><div><h4>Арафат, Муздалифа, Мина</h4><p>Мольбы дня Арафата и такбиры дней ташрика.</p></div><span class="ar" lang="ar">عَرَفَات</span></li>
-        </ol>
-      </div>
-      <div class="month" data-reveal>
-        <h3 class="month__name">Март — аяты и живая речь</h3>
-        <ol class="lesson-list">
-          <li class="lesson"><span class="lesson__w">Неделя 9</span><div><h4>Аяты о хадже</h4><p>Разбор по словам, чтение и смысл.</p></div><span class="ar" lang="ar">آيَات</span></li>
-          <li class="lesson"><span class="lesson__w">Неделя 10</span><div><h4>В городе</h4><p>Приветствия, дорога, такси, отель и рынок.</p></div><span class="ar" lang="ar">مَرْحَبًا</span></li>
-          <li class="lesson"><span class="lesson__w">Неделя 11</span><div><h4>Если нужна помощь</h4><p>Аптека, самочувствие, «я потерялся», вопросы в мечети.</p></div><span class="ar" lang="ar">سَاعِدْنِي</span></li>
-          <li class="lesson"><span class="lesson__w">Неделя 12</span><div><h4>Экзамен</h4><p>Читаете дуа и аяты вслух и проходите короткий диалог с Хавой.</p></div><span class="ar" lang="ar">اِمْتِحَان</span></li>
-        </ol>
-      </div>
-
-      <div class="program__buy" data-reveal>
-        <p class="program__price">от 20 000 ₽<small>за весь курс · старт в январе 2027</small></p>
-        <a class="btn btn--light" href="#signup">Занять место</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 7. ПУТЬ УЧЕНИКА ============ -->
-<section class="section" id="path">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow" data-reveal>Путь ученика</p>
-        <h2 class="h2" data-reveal style="--d:1">От первой буквы <em>до&nbsp;Каабы</em></h2>
-      </div>
-      <p class="lead" data-reveal style="--d:2">Курс устроен так, чтобы к сезону паломничества вы уже уверенно читали и понимали, что произносите.</p>
-    </div>
-    <ol class="path__ladder">
-      <li class="path__step" data-reveal><span class="path__dot">Дек</span><h3>Набор и открытый урок</h3><p>Знакомимся, пробуете первый урок бесплатно.</p></li>
-      <li class="path__step" data-reveal style="--d:1"><span class="path__dot">Янв</span><h3>Старт: алфавит и чтение</h3><p>Учимся читать с огласовками.</p></li>
-      <li class="path__step" data-reveal style="--d:2"><span class="path__dot">Фев</span><h3>Дуа и обряды</h3><p>Ихрам, таваф, саи, Арафат — слово за словом.</p></li>
-      <li class="path__step" data-reveal style="--d:3"><span class="path__dot">Мар</span><h3>Аяты, живая речь и экзамен</h3><p>Разговорная практика и итоговое чтение вслух.</p></li>
-      <li class="path__step" data-reveal style="--d:4"><span class="path__dot"><svg class="star" style="color:inherit"><use href="#i-star"/></svg></span><h3>Готовы к хаджу и умре</h3><p>Едете в путь и понимаете каждое слово своей молитвы.</p></li>
-    </ol>
-  </div>
-</section>
-
-<!-- ============ 8. ПИСЬМО ОТ ХАВЫ ============ -->
-<!-- ЧЕРНОВИК ПИСЬМА: Хаве нужно переписать своими словами -->
-<section class="section letter" id="letter">
-  <div class="wrap letter__grid">
-    <figure class="letter__photo" data-reveal>
-      <div class="arch letter__arch"><img src="assets/img/letter.jpg" width="675" height="1200" alt="Вид на Каабу через белую мраморную арку" loading="lazy"></div>
+    <figure class="arch">
+      <span class="arch__ring" aria-hidden="true"></span>
+      <img src="assets/img/hero.jpg" alt="Кааба на закате" width="720" height="900" loading="lazy">
     </figure>
-    <div class="letter__paper" data-reveal style="--d:1">
-      <p class="eyebrow">Письмо от преподавателя</p>
-      <h2 class="h2">Ассаляму <em>алейкум,</em></h2>
-      <p>Каждый год я вижу одно и то же: люди годами мечтают о хадже, копят, собирают документы, а дуа учат в автобусе по дороге в Мекку, по бумажке с русскими буквами.</p>
-      <p>Я арабист, и мне хочется, чтобы вы стояли у Каабы и понимали каждое слово, которое произносите. Поэтому курс начинается с букв, а не с готовой транслитерации: за три месяца вы научитесь читать сами.</p>
-      <p>Курс для тех, кто едет в хадж или умру, и для тех, кто только собирается. Знать арабский заранее не нужно.</p>
-      <div class="letter__sign">
-        <div><span class="letter__sign-name">Хава</span><small>арабист, автор курса</small></div>
-        <span class="ar" lang="ar">حَوَّاء</span>
-      </div>
-    </div>
-  </div>
-</section>
+    <p class="quote">Хочется, чтобы вы читали молитву и понимали каждое слово, которое произносите.</p>
+    <p class="quote__by">Хава, арабист</p>
+  </section>
 
-<!-- ============ 9. БЛИЖАЙШИЕ ДАТЫ ============ -->
-<section class="section" id="dates">
-  <div class="wrap dates__grid">
-    <div>
-      <p class="eyebrow" data-reveal>Ближайшие даты</p>
-      <h2 class="h2" data-reveal style="--d:1">Начните <em>с открытого</em> урока</h2>
-      <div class="dates__img" data-reveal style="--d:2;margin-top:34px"><img src="assets/img/dates.jpg" width="1400" height="1050" alt="Заповедная мечеть ночью" loading="lazy"></div>
-    </div>
-    <ol class="dates__list">
-      <li class="date" data-reveal>
-        <span class="date__when">Декабрь<small>2026 · Zoom</small></span>
-        <div>
-          <h3>Бесплатный открытый урок</h3>
-          <p>Первые буквы и талбия. Знакомство с Хавой и ответы на вопросы. Дату пришлём в WhatsApp.</p>
-          <a class="btn btn--ghost" href="#signup" data-goal="Хочу на открытый урок">Хочу на открытый урок</a>
-        </div>
-      </li>
-      <li class="date" data-reveal style="--d:1">
-        <span class="date__when">Январь<small>2027</small></span>
-        <div><h3>Старт групп «Базовый» и «Личный»</h3><p>Первая лекция, доступ к группе курса и материалам.</p></div>
-      </li>
-      <li class="date" data-reveal style="--d:2">
-        <span class="date__when">Март<small>2027</small></span>
-        <div><h3>Экзамен и выпуск</h3><p>Итоговое чтение вслух и разговорная практика.</p></div>
-      </li>
-    </ol>
-  </div>
-</section>
+  <!-- ============ ЧТО ВНУТРИ ============ -->
+  <section class="screen" id="inside" aria-label="Что внутри">
+    <h1>Что внутри канала</h1>
+    <p class="lead">Арабский язык и основы ислама: от первой буквы до живой речи. Новая публикация каждый день.</p>
 
-<!-- ============ 10. ТАРИФЫ ============ -->
-<section class="section" id="plans" style="padding-top:0">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow" data-reveal>Тарифы</p>
-        <h2 class="h2" data-reveal style="--d:1">Два формата, <em>одна цель</em></h2>
-      </div>
-      <p class="lead" data-reveal style="--d:2">Цена указана за весь курс: 12 недель, январь — март 2027.</p>
-    </div>
-    <div class="plans__grid">
-      <article class="plan" data-reveal>
-        <p class="plan__mark" lang="ar">أ</p>
-        <h3 class="plan__name">Базовый</h3>
-        <p class="plan__price">20 000 ₽</p>
-        <p class="plan__per">за 12 недель</p>
-        <ul>
-          <li>Две лекции в неделю в Zoom</li>
-          <li>Записи всех уроков</li>
-          <li>PDF с огласовками, транскрипцией и переводом</li>
-          <li>Проверка аудио в общей группе</li>
-        </ul>
-        <a class="btn btn--ghost" href="#signup" data-plan="Базовый">Выбрать «Базовый»</a>
-      </article>
-      <article class="plan plan--accent" data-reveal style="--d:1">
-        <span class="plan__flag">с живыми встречами</span>
-        <p class="plan__mark" lang="ar">ب</p>
-        <h3 class="plan__name">Личный</h3>
-        <p class="plan__price">45 000 ₽</p>
-        <p class="plan__per">за 12 недель</p>
-        <ul>
-          <li>Всё, что есть в «Базовом»</li>
-          <li>Еженедельная живая встреча в Zoom, 1,5–2 часа</li>
-          <li>Группа до 20 человек</li>
-          <li>Хава слышит каждого и разбирает ошибки лично</li>
-        </ul>
-        <a class="btn" href="#signup" data-plan="Личный">Выбрать «Личный»</a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 11. ЦИФРЫ ============ -->
-<section class="stats" aria-label="Курс в цифрах">
-  <div class="stats__bg"><img src="assets/img/stats.jpg" width="2000" height="1126" alt="" loading="lazy"></div>
-  <div class="wrap">
-    <ul class="stats__grid">
-      <li data-reveal><div class="stat__num" data-count="12">12</div><p class="stat__label">недель</p></li>
-      <li data-reveal style="--d:1"><div class="stat__num" data-count="24">24</div><p class="stat__label">лекции в Zoom</p></li>
-      <li data-reveal style="--d:2"><div class="stat__num" data-count="28">28</div><p class="stat__label">букв алфавита</p></li>
-      <li data-reveal style="--d:3"><div class="stat__num" data-count="20">20</div><p class="stat__label">человек — максимум в «Личном»</p></li>
+    <h2><span class="star" aria-hidden="true"></span>Каждый день в канале</h2>
+    <ul class="formats">
+      <li><b>Видеоуроки</b><span>Хава объясняет тему спокойно и по шагам</span></li>
+      <li><b>Аудио</b><span>Каждая фраза, дуа и аят озвучены живым голосом</span></li>
+      <li><b>Кружки</b><span>Короткие видео: слово дня, правило, ответ на вопрос</span></li>
+      <li><b>PDF</b><span>Тексты с огласовками, транскрипцией и переводом</span></li>
     </ul>
-  </div>
-</section>
 
-<!-- ============ 12. ВОПРОСЫ ============ -->
-<section class="section" id="faq">
-  <div class="wrap faq__grid">
-    <div class="faq__aside">
-      <p class="eyebrow" data-reveal>Вопросы</p>
-      <h2 class="h2" data-reveal style="--d:1">Спрашивают <em>чаще всего</em></h2>
-      <p data-reveal style="--d:2">Не нашли свой вопрос? <a href="#signup">Напишите Хаве</a> — ответит лично.</p>
+    <h2><span class="star" aria-hidden="true"></span>Темы</h2>
+    <div class="blocks">
+      <article class="block" id="t-read">
+        <span class="block__ar ar" lang="ar">حُرُوف</span>
+        <h3>Алфавит и чтение</h3>
+        <p>28 букв, огласовки, сукун и шадда. Отдельно разбираем звуки, которых нет в русском: <span class="ar" lang="ar">ع ح ق</span>. Вы читаете сами, без транслитерации на бумажке.</p>
+      </article>
+      <article class="block" id="t-talk">
+        <span class="block__ar ar" lang="ar">كَلَام</span>
+        <h3>Разговорный арабский</h3>
+        <p>Поздороваться и познакомиться, спросить дорогу, объясниться в отеле, такси, аптеке и на рынке. К каждой фразе есть аудио.</p>
+      </article>
+      <article class="block" id="t-ayat">
+        <span class="block__ar ar" lang="ar">آيَات</span>
+        <h3>Аяты с полным переводом</h3>
+        <p>Разбор по словам, правильное чтение и смысл. Вы понимаете, что читаете, а не заучиваете звуки.</p>
+      </article>
+      <article class="block" id="t-dua">
+        <span class="block__ar ar" lang="ar">دُعَاء</span>
+        <h3>Дуа</h3>
+        <p>Дуа на каждый день: утром и вечером, перед едой, в дороге, при входе в мечеть. Текст, перевод и аудио.</p>
+      </article>
+      <article class="block" id="t-salah">
+        <span class="block__ar ar" lang="ar">صَلَاة</span>
+        <h3>Намаз</h3>
+        <p>Что мы читаем в намазе, слово за словом, и что это значит.</p>
+      </article>
+      <article class="block" id="t-hajj">
+        <span class="block__ar ar" lang="ar">حَجّ</span>
+        <h3>Хадж и умра</h3>
+        <p>Ихрам и намерение, таваф, саи, Арафат, Муздалифа и Мина. Талбия, дуа обрядов и аяты, которые звучат в пути.</p>
+        <p class="words ar" lang="ar">لَبَّيْكَ · إِحْرَام · طَوَاف · سَعْي · عَرَفَات · زَمْزَم</p>
+      </article>
     </div>
-    <div class="faq__list">
-      <details class="faq__item" data-reveal>
-        <summary>Нужно ли знать арабский заранее?<span class="faq__icon" aria-hidden="true"></span></summary>
-        <p>Нет. Курс начинается с алфавита. Первый месяц целиком посвящён чтению, чтобы дальше вы читали дуа и аяты сами.</p>
-      </details>
-      <details class="faq__item" data-reveal>
-        <summary>Что если я пропущу лекцию?<span class="faq__icon" aria-hidden="true"></span></summary>
-        <p>Все лекции записываются. Посмотрите урок в записи и отправьте задание как обычно.</p>
-      </details>
-      <details class="faq__item" data-reveal>
-        <summary>Подойдёт ли курс, если я еду на умру?<span class="faq__icon" aria-hidden="true"></span></summary>
-        <p>Да. Ихрам, таваф и саи есть и в умре, и в хадже, и мы разбираем их полностью. Разговорные фразы тоже одни и те же.</p>
-      </details>
-      <details class="faq__item" data-reveal>
-        <summary>Как проходит проверка аудио?<span class="faq__icon" aria-hidden="true"></span></summary>
-        <p>Вы записываете голосовое сообщение с чтением в группу курса. Хава слушает и отвечает, что поправить. На тарифе «Личный» ошибки разбираются ещё и на живой встрече.</p>
-      </details>
-      <details class="faq__item" data-reveal>
-        <summary>Можно ли оплатить частями?<span class="faq__icon" aria-hidden="true"></span></summary>
-        <p>Напишите в WhatsApp, обсудим удобный вариант оплаты.</p>
-      </details>
-      <details class="faq__item" data-reveal>
-        <summary>Я еду не в этом году. Есть смысл учиться сейчас?<span class="faq__icon" aria-hidden="true"></span></summary>
-        <p>Да. Записи и PDF остаются у вас, а навык чтения никуда не денется. Перед поездкой достаточно повторить материалы.</p>
-      </details>
-    </div>
-  </div>
-</section>
 
-<!-- ============ 13. ЗАПИСЬ ============ -->
-<section class="section signup" id="signup">
-  <div class="wrap">
-    <div class="signup__box">
+    <h2><span class="star" aria-hidden="true"></span>Как учиться</h2>
+    <ol class="steps">
+      <li><b>Смотрите урок</b><span>Видео или кружок с новой темой.</span></li>
+      <li><b>Повторяете вслух</b><span>По PDF с огласовками и за аудио, понемногу каждый день.</span></li>
+      <li><b>Возвращаетесь к материалам</b><span>Все публикации остаются в канале, пока действует подписка.</span></li>
+    </ol>
+
+    <div class="author">
+      <span class="author__ar ar" lang="ar">حَوَّاء</span>
       <div>
-        <p class="eyebrow" data-reveal>Запись на курс</p>
-        <h2 class="h2" data-reveal style="--d:1">Займите место <em>в группе</em></h2>
-        <p class="lead" data-reveal style="--d:2;margin-top:20px">Заполните форму — откроется WhatsApp с готовым сообщением для Хавы. Останется нажать «Отправить».</p>
-        <div class="signup__door" data-reveal style="--d:3"><div class="arch"><img src="assets/img/contact.jpg" width="900" height="1200" alt="Зонты-купола у Мечети Пророка в Медине" loading="lazy"></div></div>
+        <h3>Хава Цечоева</h3>
+        <p>Арабист, автор курса «Арабский для паломников». В Instagram — @khava.tsechoeva.</p>
       </div>
-
-      <form class="form" id="signup-form" novalidate>
-        <div class="field">
-          <label for="f-name">Имя</label>
-          <input id="f-name" name="name" type="text" autocomplete="name" required>
-        </div>
-        <div class="field">
-          <label for="f-phone">Телефон / WhatsApp</label>
-          <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7" required>
-        </div>
-        <fieldset class="field field--full">
-          <legend>Тариф</legend>
-          <div class="options">
-            <label class="option"><input type="radio" name="plan" value="Базовый" checked><span>Базовый · 20 000 ₽</span></label>
-            <label class="option"><input type="radio" name="plan" value="Личный"><span>Личный · 45 000 ₽</span></label>
-            <label class="option"><input type="radio" name="plan" value="Пока не решил(а)"><span>Пока не решил(а)</span></label>
-          </div>
-        </fieldset>
-        <fieldset class="field field--full">
-          <legend>Цель</legend>
-          <div class="options">
-            <label class="option"><input type="radio" name="goal" value="Хадж" checked><span>Еду в хадж</span></label>
-            <label class="option"><input type="radio" name="goal" value="Умра"><span>Еду на умру</span></label>
-            <label class="option"><input type="radio" name="goal" value="Пока для себя"><span>Пока для себя</span></label>
-            <label class="option"><input type="radio" name="goal" value="Хочу на открытый урок"><span>Хочу на открытый урок</span></label>
-          </div>
-        </fieldset>
-        <div class="field field--full">
-          <label for="f-msg">Комментарий <span style="text-transform:none;letter-spacing:0;font-weight:400">(необязательно)</span></label>
-          <textarea id="f-msg" name="message" placeholder="Например: когда планируете поездку, есть ли опыт чтения"></textarea>
-        </div>
-        <p class="form__status" role="status" aria-live="polite"></p>
-        <div class="form__foot">
-          <button class="btn btn--wa" type="submit"><svg><use href="#i-wa"/></svg>Отправить в WhatsApp</button>
-          <p>Нажимая кнопку, вы отправляете свои данные Хаве в WhatsApp, чтобы она связалась с вами по поводу курса.</p>
-        </div>
-      </form>
     </div>
-  </div>
-</section>
+
+    <button class="btn btn--wide" type="button" data-go="plans">Оформить подписку</button>
+  </section>
+
+  <!-- ============ ПОДПИСКА ============ -->
+  <section class="screen" id="plans" aria-label="Подписка">
+    <h1>Подписка</h1>
+    <p class="lead">Полный доступ к закрытому каналу на выбранный срок. Подписка на несколько месяцев выходит дешевле, чем платить каждый месяц.</p>
+
+    <div class="plans" id="plan-list" role="radiogroup" aria-label="Срок подписки"></div>
+
+    <div class="included">
+      <h2 class="h-small">Во всех тарифах</h2>
+      <ul>
+        <li>Все видеоуроки, аудио и кружки</li>
+        <li>PDF с огласовками, транскрипцией и переводом</li>
+        <li>Арабский, аяты, дуа, намаз, хадж и умра</li>
+        <li>Новая публикация каждый день</li>
+      </ul>
+    </div>
+
+    <div class="pay">
+      <div class="pay__sum">
+        <span id="pay-name">3 месяца</span>
+        <b id="pay-price">4 900 ₽</b>
+      </div>
+      <div class="consents">
+        <label class="check">
+          <input type="checkbox" id="c-offer">
+          <span>Принимаю условия <a href="#" data-doc="offer">оферты</a></span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="c-pd">
+          <span>Даю <a href="#" data-doc="consent">согласие на обработку персональных данных</a> по <a href="#" data-doc="privacy">политике</a></span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="c-auto">
+          <span id="c-auto-text">Согласен(-на) на автопродление</span>
+        </label>
+      </div>
+      <button class="btn btn--wide" type="button" id="pay-btn" disabled>Оплатить 4 900 ₽</button>
+      <p class="pay__how">Картой или по СБП через ЮKassa. После оплаты пришлём ссылку на закрытый канал. Без автопродления подписка просто закончится в срок.</p>
+    </div>
+  </section>
+
+  <!-- ============ ПРИГЛАСИТЬ ============ -->
+  <section class="screen" id="invite" aria-label="Пригласить">
+    <h1>Пригласить друга</h1>
+    <p class="lead">Учить арабский вместе легче. Отправьте ссылку тем, кто давно хотел начать: родным, подругам, тем, кто собирается в хадж.</p>
+
+    <div class="share">
+      <span class="share__ar ar" lang="ar">اِقْرَأْ</span>
+      <p class="share__note">«Читай» — первое слово Откровения.</p>
+      <button class="btn btn--wide" type="button" id="share-btn">Поделиться ссылкой</button>
+      <button class="btn btn--ghost btn--wide" type="button" id="copy-btn">Скопировать ссылку</button>
+    </div>
+  </section>
+
+  <!-- ============ ПОМОЩЬ ============ -->
+  <section class="screen" id="help" aria-label="Помощь">
+    <h1>Помощь</h1>
+
+    <div class="faq">
+      <details>
+        <summary>Нужно ли знать арабский заранее?</summary>
+        <p>Нет. Начинаем с букв и огласовок, а если вы уже читаете, сразу переходите к аятам, дуа и разговорной речи.</p>
+      </details>
+      <details>
+        <summary>Как я получу доступ после оплаты?</summary>
+        <p>Мы пришлём вам в Telegram ссылку на закрытый канал.</p>
+      </details>
+      <details>
+        <summary>Что будет, когда срок подписки закончится?</summary>
+        <p>Если вы включили автопродление, за день до списания бот пришлёт напоминание, а потом спишет ту же сумму за следующий срок. Если автопродление выключено, доступ к каналу закроется. Продлить подписку можно здесь же, в разделе «Подписка».</p>
+      </details>
+      <details>
+        <summary>Как отменить автопродление?</summary>
+        <p>Кнопкой «Отменить автопродление» на главной или командой /cancel в боте. Списаний больше не будет, а доступ останется до конца оплаченного срока.</p>
+      </details>
+      <details>
+        <summary>Можно ли вернуть деньги?</summary>
+        <p>Да, за неиспользованные дни. Напишите в поддержку, и мы вернём деньги на ту же карту в течение 10 дней. Подробности — в <a href="#" data-doc="offer">оферте</a>.</p>
+      </details>
+      <details>
+        <summary>Как оплатить?</summary>
+        <p>Картой любого российского банка или по СБП. Если оплата не проходит, на минуту отключите VPN и попробуйте снова.</p>
+      </details>
+      <details>
+        <summary>Можно ли сменить тариф?</summary>
+        <p>Да. Напишите нам, и мы подскажем, как перейти на другой срок.</p>
+      </details>
+    </div>
+
+    <button class="btn btn--wide" type="button" id="support-btn">Написать в поддержку</button>
+    <p class="docs">
+      <a href="#" data-doc="offer">Оферта</a> ·
+      <a href="#" data-doc="privacy">Политика конфиденциальности</a> ·
+      <a href="#" data-doc="consent">Согласие на обработку данных</a>
+    </p>
+  </section>
 
 </main>
 
-<!-- ============ 14. ПОДВАЛ ============ -->
-<footer class="footer" id="footer">
-  <div class="wrap">
-    <div class="footer__mark">
-      <div>
-        <p class="footer__name">Арабский <em>для паломников</em></p>
-        <a class="btn btn--light" href="#signup">Записаться на курс</a>
-      </div>
-      <p class="footer__ar" lang="ar" dir="rtl">لَبَّيْكَ</p>
-    </div>
-    <div class="footer__cols">
-      <div><h4>Курс</h4><ul><li><a href="#inside">Что внутри</a></li><li><a href="#program">Программа</a></li><li><a href="#plans">Тарифы</a></li><li><a href="#faq">Вопросы</a></li></ul></div>
-      <div><h4>Попробовать</h4><ul><li><a href="#phrases">Фразы с озвучкой</a></li><li><a href="#dates">Открытый урок</a></li></ul></div>
-      <div><h4>Связаться</h4><ul><li><a href="#signup" class="js-wa-link">WhatsApp</a></li><li><a href="https://instagram.com/khava.tsechoeva" target="_blank" rel="noopener">Instagram @khava.tsechoeva</a></li></ul></div>
-      <div><h4>Формат</h4><ul><li>Онлайн, Zoom</li><li>12 недель</li><li>Январь — март 2027</li></ul></div>
-    </div>
-    <div class="footer__bottom">
-      <span>© 2026 Курс Хавы «Арабский для паломников»</span>
-      <details class="credits">
-        <summary>Фото: Unsplash · дизайн по мотивам шаблонов <a href="https://8b.com/" target="_blank" rel="noopener">8B</a> (MIT)</summary>
-        <ul>
-          <li><a href="https://unsplash.com/photos/EWtprB5HAL0" target="_blank" rel="noopener">@fromtinyisles</a></li>
-          <li><a href="https://unsplash.com/photos/gYpKyYFdmi8" target="_blank" rel="noopener">@yzn1213</a></li>
-          <li><a href="https://unsplash.com/photos/DNwQ35LdxXQ" target="_blank" rel="noopener">@bizzle_555</a></li>
-          <li><a href="https://unsplash.com/photos/YMM8eayOqac" target="_blank" rel="noopener">@cikgudesign</a></li>
-          <li><a href="https://unsplash.com/photos/bVuE49x-Fxw" target="_blank" rel="noopener">@hydngallery</a></li>
-          <li><a href="https://unsplash.com/photos/MWJ7JpFBlGk" target="_blank" rel="noopener">@ryanpp</a></li>
-          <li><a href="https://unsplash.com/photos/GSXeIGXxgyw" target="_blank" rel="noopener">@rezkitrianto</a></li>
-          <li><a href="https://unsplash.com/photos/R6rh5ttDO-4" target="_blank" rel="noopener">@yasmine_photo</a></li>
-          <li><a href="https://unsplash.com/photos/AxhuqErhnHI" target="_blank" rel="noopener">@usmrip</a></li>
-          <li><a href="https://unsplash.com/photos/faqvZOjqUlw" target="_blank" rel="noopener">@rumanamin</a></li>
-          <li><a href="https://unsplash.com/photos/J8vjITij1xw" target="_blank" rel="noopener">@kufarooq</a></li>
-          <li><a href="https://unsplash.com/photos/Z_8Uf8bC9cs" target="_blank" rel="noopener">@mseesquare</a></li>
-          <li><a href="https://unsplash.com/photos/WuIroq-Q1hY" target="_blank" rel="noopener">@ionstorm107</a></li>
-          <li><a href="https://unsplash.com/photos/k4xdbxongXw" target="_blank" rel="noopener">@rumanamin</a></li>
-          <li><a href="https://unsplash.com/photos/R_t4oOh-Lvg" target="_blank" rel="noopener">@konevi</a></li>
-        </ul>
-      </details>
-    </div>
-  </div>
-</footer>
+<nav class="tabs" aria-label="Разделы">
+  <button class="tab is-active" type="button" data-go="home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5v-5.5H9V20H4z"/></svg>Главная
+  </button>
+  <button class="tab" type="button" data-go="inside">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2-1.6-4.7-2-8-2v13c3.3 0 6 .4 8 2 2-1.6 4.7-2 8-2V5c-3.3 0-6 .4-8 2zM12 7v13"/></svg>Что внутри
+  </button>
+  <button class="tab" type="button" data-go="plans">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12.5" rx="2.5"/><path d="M3.5 10.5h17M7 15h3"/></svg>Подписка
+  </button>
+  <button class="tab" type="button" data-go="invite">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.7 5.5-4.7s4.9 1.7 5.5 4.7M16 6.2a3 3 0 0 1 0 5.6M17.5 14.6c1.6.6 2.7 2 3 4.4"/></svg>Пригласить
+  </button>
+  <button class="tab" type="button" data-go="help">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18.5V7a2.5 2.5 0 0 1 2.5-2.5h9A2.5 2.5 0 0 1 19 7v6.5a2.5 2.5 0 0 1-2.5 2.5H9.5z"/></svg>Помощь
+  </button>
+</nav>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/main.js"></script>
+<script src="assets/app.js"></script>
 </body>
 </html>

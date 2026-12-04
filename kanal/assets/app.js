@@ -1,23 +1,23 @@
 // ===== НАСТРОЙКИ: меняйте только этот блок =====
 const CONFIG = {
-  // Ссылки на оплату из Продамуса — по одной на каждый тариф
-  pay: {
-    m1: "",   // 1 месяц, 1 900 ₽
-    m3: "",   // 3 месяца, 4 900 ₽
-    m6: "",   // 6 месяцев, 9 900 ₽
-    m12: ""   // 1 год, 19 900 ₽
+  api: "https://5-129-220-104.sslip.io",  // адрес сервера бота (PUBLIC_URL из .env)
+  docs: {       // ссылки на опубликованные документы
+    offer: "",
+    privacy: "",
+    consent: ""
   },
   contact: "",  // ник поддержки в Telegram без @
-  botLink: "",  // ссылка на бота, например "https://t.me/arabic_khava_bot"
+  botLink: "https://t.me/arabia_sahla_bot",  // ссылка на бота
   defaultPlan: "m3"
 };
 // ================================================
 
+// Должны совпадать с PLANS в боте (bot/plans.py) и с тарифами в оферте
 const PLANS = [
-  { id: "m1",  name: "1 месяц",   months: 1,  price: 1900 },
-  { id: "m3",  name: "3 месяца",  months: 3,  price: 4900 },
-  { id: "m6",  name: "6 месяцев", months: 6,  price: 9900 },
-  { id: "m12", name: "1 год",     months: 12, price: 19900 }
+  { id: "m1",  name: "1 месяц",   months: 1,  price: 1900,  every: "каждые 30 дней" },
+  { id: "m3",  name: "3 месяца",  months: 3,  price: 4900,  every: "каждые 90 дней" },
+  { id: "m6",  name: "6 месяцев", months: 6,  price: 9900,  every: "каждые 180 дней" },
+  { id: "m12", name: "1 год",     months: 12, price: 19900, every: "каждые 365 дней" }
 ];
 
 const PHRASES = [
@@ -111,14 +111,80 @@ function updatePay() {
   $("#pay-name").textContent = p.name;
   $("#pay-price").textContent = money(p.price);
   $("#pay-btn").textContent = "Оплатить " + money(p.price);
+  $("#c-auto-text").textContent = "Согласен(-на) на автопродление: " + money(p.price) + " " + p.every +
+    " до отмены. Отменить можно в любой момент здесь или командой /cancel в боте";
+  updatePayButton();
 }
-$("#pay-btn").addEventListener("click", () => {
-  const url = CONFIG.pay[current];
-  if (!url) { toast("Ссылка на оплату этого тарифа ещё не добавлена"); return; }
-  if (inTelegram) tg.HapticFeedback.impactOccurred("light");
-  openLink(url);
+function updatePayButton() {
+  $("#pay-btn").disabled = !($("#c-offer").checked && $("#c-pd").checked);
+}
+["#c-offer", "#c-pd"].forEach(id => $(id).addEventListener("change", updatePayButton));
+
+/* ---------- Сервер бота ---------- */
+async function api(path, body = {}) {
+  const r = await fetch(CONFIG.api.replace(/\/+$/, "") + path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(Object.assign({}, body, { initData: tg.initData }))
+  });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.error || "Сервер не отвечает, попробуйте позже");
+  return data;
+}
+const canUseApi = () => inTelegram && !!CONFIG.api;
+
+$("#pay-btn").addEventListener("click", async () => {
+  if (!inTelegram) { toast("Откройте приложение через бота в Telegram"); return; }
+  if (!CONFIG.api) { toast("Оплата ещё не подключена"); return; }
+  if (!$("#c-offer").checked || !$("#c-pd").checked) { toast("Отметьте согласие с офертой и на обработку данных"); return; }
+  const btn = $("#pay-btn");
+  const label = btn.textContent;
+  btn.disabled = true; btn.textContent = "Создаём платёж…";
+  tg.HapticFeedback.impactOccurred("light");
+  try {
+    const { url } = await api("/api/pay", {
+      plan: current,
+      consents: { offer: true, pd: true, autopay: $("#c-auto").checked }
+    });
+    tg.openLink(url);
+  } catch (e) {
+    toast(e.message);
+  } finally {
+    btn.textContent = label; updatePayButton();
+  }
 });
 renderPlans(); updatePay();
+
+/* ---------- Статус подписки ---------- */
+async function loadStatus() {
+  if (!canUseApi()) return;
+  let s;
+  try { s = await api("/api/me"); } catch (e) { return; }
+  if (!s.active) return;
+  $("#st-label").textContent = "Подписка активна";
+  $("#st-text").textContent = "Тариф «" + s.plan + "», доступ до " + s.until + ". " +
+    (s.autopay ? "Автопродление включено: " + s.until + " спишем " + money(s.price) + "."
+               : "Автопродление выключено, списаний не будет.");
+  $("#st-btn").textContent = "Продлить заранее";
+  $("#st-cancel").hidden = !s.autopay;
+}
+$("#st-cancel").addEventListener("click", () => {
+  tg.showConfirm("Отключить автопродление? Деньги больше списываться не будут, доступ останется до конца оплаченного срока.", async ok => {
+    if (!ok) return;
+    try { await api("/api/cancel"); toast("Автопродление отключено"); loadStatus(); }
+    catch (e) { toast(e.message); }
+  });
+});
+document.addEventListener("visibilitychange", () => { if (!document.hidden) loadStatus(); });
+loadStatus();
+
+/* ---------- Документы ---------- */
+document.querySelectorAll("[data-doc]").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  const url = CONFIG.docs[a.dataset.doc];
+  if (!url) { toast("Документ ещё не опубликован"); return; }
+  openLink(url);
+}));
 
 /* ---------- Пригласить ---------- */
 const shareText = "Учу арабский с Хавой: чтение, аяты с переводом, дуа, намаз. Присоединяйся!";

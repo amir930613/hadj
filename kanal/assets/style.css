@@ -159,6 +159,19 @@ h3 { font-size: 17px; font-weight: 600; margin: 0 0 4px; }
 .pay__sum b { font-family: var(--f-head); font-size: 30px; color: var(--ink); font-weight: 600; }
 .pay__how { text-align: center; font-size: 13.5px; color: var(--ink-2); margin: 10px 0 0; }
 
+.consents { display: grid; gap: 10px; margin: 0 0 14px; }
+.check { display: flex; gap: 11px; align-items: flex-start; font-size: 14px; line-height: 1.4; color: var(--ink-2); cursor: pointer; }
+.check input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--green); }
+.check a, .docs a, .faq a { color: var(--green); text-underline-offset: 2px; }
+.btn:disabled { opacity: .45; cursor: default; }
+
+.status__cancel {
+  display: block; margin: 12px auto 0; padding: 4px 8px; border: 0; background: transparent;
+  color: rgba(245, 239, 228, .82); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.status__cancel[hidden] { display: none; }
+.docs { text-align: center; font-size: 13.5px; color: var(--ink-2); margin: 18px 0 0; }
+
 /* Пригласить */
 .share { margin-top: 24px; text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: 120px 120px 24px 24px; padding: 42px 20px 20px; display: grid; gap: 10px; }
 .share__ar { font-size: 56px; line-height: 1.2; color: var(--green); }
