@@ -14,10 +14,10 @@ const CONFIG = {
 
 // Должны совпадать с PLANS в боте (bot/plans.py) и с тарифами в оферте
 const PLANS = [
-  { id: "m1",  name: "1 месяц",   months: 1,  price: 1900,  every: "каждые 30 дней" },
-  { id: "m3",  name: "3 месяца",  months: 3,  price: 4900,  every: "каждые 90 дней" },
-  { id: "m6",  name: "6 месяцев", months: 6,  price: 9900,  every: "каждые 180 дней" },
-  { id: "m12", name: "1 год",     months: 12, price: 19900, every: "каждые 365 дней" }
+  { id: "m1",  name: "1 месяц",   months: 1,  price: 1490,  every: "каждые 30 дней" },
+  { id: "m3",  name: "3 месяца",  months: 3,  price: 3990,  every: "каждые 90 дней" },
+  { id: "m6",  name: "6 месяцев", months: 6,  price: 7490,  every: "каждые 180 дней" },
+  { id: "m12", name: "1 год",     months: 12, price: 13990, every: "каждые 365 дней" }
 ];
 
 const PHRASES = [
