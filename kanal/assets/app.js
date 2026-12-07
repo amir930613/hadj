@@ -111,8 +111,6 @@ function updatePay() {
   $("#pay-name").textContent = p.name;
   $("#pay-price").textContent = money(p.price);
   $("#pay-btn").textContent = "Оплатить " + money(p.price);
-  $("#c-auto-text").textContent = "Согласен(-на) на автопродление: " + money(p.price) + " " + p.every +
-    " до отмены. Отменить можно в любой момент здесь или командой /cancel в боте";
   updatePayButton();
 }
 function updatePayButton() {
@@ -152,14 +150,14 @@ $("#pay-btn").addEventListener("click", async () => {
   try {
     const { url } = await api("/api/pay", {
       plan: current,
-      consents: { offer: true, pd: true, autopay: $("#c-auto").checked }
+      consents: { offer: true, pd: true }
     });
     tg.openLink(url);
     waitForPayment();
   } catch (e) {
     if (e instanceof NetError) {
       toast("Продолжим оплату в боте");
-      openBot("pay_" + current + ($("#c-auto").checked ? "_a" : ""));
+      openBot("pay_" + current);
     } else toast(e.message);
   } finally {
     btn.textContent = label; updatePayButton();
@@ -193,10 +191,9 @@ async function loadStatus() {
   }
   $("#st-label").textContent = "Подписка активна";
   $("#st-text").textContent = "Тариф «" + s.plan + "», доступ до " + s.until + ". " +
-    (s.autopay ? "Автопродление включено: " + s.until + " спишем " + money(s.price) + "."
-               : "Автопродление выключено, списаний не будет.");
+    "Автоматических списаний нет: за день до конца срока бот напомнит о продлении.";
   $("#st-btn").textContent = "Продлить заранее";
-  $("#st-cancel").hidden = !s.autopay;
+  $("#st-cancel").hidden = true;
   return true;
 }
 // После перехода на оплату приложение остаётся открытым в фоне, и на Android
