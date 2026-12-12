@@ -111,12 +111,65 @@ function updatePay() {
   $("#pay-name").textContent = p.name;
   $("#pay-price").textContent = money(p.price);
   $("#pay-btn").textContent = "Оплатить " + money(p.price);
+  $("#auto-text").textContent = "Списывать " + money(p.price) + " " + p.every;
+  $("#pay-how").textContent = wantsAuto()
+    ? "Оплатите картой через сервис «Продамус»: карта сохранится для автопродления. После оплаты пришлём ссылку " +
+      "на закрытый канал. За день до каждого списания бот напомнит о нём."
+    : payHowDefault;
   updatePayButton();
 }
 function updatePayButton() {
   $("#pay-btn").disabled = !($("#c-offer").checked && $("#c-pd").checked);
 }
 ["#c-offer", "#c-pd"].forEach(id => $(id).addEventListener("change", updatePayButton));
+
+/* ---------- Автопродление ---------- */
+// Галочка автопродления появляется, только когда сервер бота сообщил, что умеет
+// автосписания (поле autorenew_available в /api/me). Пока не умеет, оплата разовая.
+const payHowDefault = $("#pay-how").textContent;
+let me = null;  // последний ответ /api/me
+const autoAvailable = () => !!(me && me.autorenew_available);
+const wantsAuto = () => autoAvailable() && !me.autorenew && $("#c-auto").checked;
+$("#c-auto").addEventListener("change", () => {
+  updatePay();
+  if (inTelegram) tg.HapticFeedback.selectionChanged();
+});
+
+function autoLine(s) {
+  if (!s.autorenew) return "Автопродление выключено: за день до конца срока бот напомнит о продлении.";
+  const sum = s.next_sum ? money(s.next_sum) : "оплату по тарифу";
+  const when = s.next_charge || s.until;
+  return "Автопродление включено: " + when + " спишем " + sum + ". За день до списания бот напомнит.";
+}
+function renderAuto() {
+  const on = !!(me && me.active && me.autorenew);
+  // если автопродление уже включено, второе не оформляем, чтобы не было двойных списаний
+  $("#auto-row").hidden = !autoAvailable() || on;
+  if ($("#auto-row").hidden) $("#c-auto").checked = false;
+  $("#auto-box").hidden = !on;
+  if (on) $("#auto-box-text").textContent = "Следующее списание: " +
+    (me.next_sum ? money(me.next_sum) + ", " : "") + (me.next_charge || me.until) +
+    ". За день до него бот напомнит. Доступ оплачен до " + me.until + ".";
+  updatePay();
+}
+function cancelAuto() {
+  if (!canUseApi()) { toast("Откройте приложение через бота в Telegram"); return; }
+  const until = me && me.until ? " до " + me.until : " до конца оплаченного срока";
+  tg.showConfirm("Отменить автопродление? Деньги больше списываться не будут, доступ к каналу останется" + until +
+    ". Включить снова можно при следующей оплате.", async ok => {
+    if (!ok) return;
+    try {
+      await api("/api/cancel");
+      tg.HapticFeedback.notificationOccurred("success");
+      toast("Автопродление отменено");
+    } catch (e) {
+      if (e instanceof NetError) { toast("Отменим в боте"); openBot("status"); }
+      else toast(e.message);
+    }
+    loadStatus();
+  });
+}
+document.querySelectorAll("[data-cancel-auto]").forEach(b => b.addEventListener("click", cancelAuto));
 
 /* ---------- Сервер бота ---------- */
 // Сервер может быть недоступен, например у человека включён VPN. Тогда помечаем ошибку
@@ -147,17 +200,17 @@ $("#pay-btn").addEventListener("click", async () => {
   const label = btn.textContent;
   btn.disabled = true; btn.textContent = "Создаём платёж…";
   tg.HapticFeedback.impactOccurred("light");
+  const autorenew = wantsAuto();
   try {
-    const { url } = await api("/api/pay", {
-      plan: current,
-      consents: { offer: true, pd: true }
-    });
+    const consents = { offer: true, pd: true };
+    if (autorenew) consents.recurrent = true;  // отдельное согласие на автосписания
+    const { url } = await api("/api/pay", { plan: current, autorenew, consents });
     tg.openLink(url);
     waitForPayment();
   } catch (e) {
     if (e instanceof NetError) {
       toast("Продолжим оплату в боте");
-      openBot("pay_" + current);
+      openBot("pay_" + current + (autorenew ? "_auto" : ""));
     } else toast(e.message);
   } finally {
     btn.textContent = label; updatePayButton();
@@ -167,6 +220,7 @@ renderPlans(); updatePay();
 
 /* ---------- Статус подписки ---------- */
 const stDefaultText = $("#st-text").textContent;
+const stBtnDefault = $("#st-btn").textContent;
 async function loadStatus() {
   if (!canUseApi()) return false;
   let s;
@@ -181,39 +235,42 @@ async function loadStatus() {
     }
     return false;
   }
+  me = s;
+  renderAuto();
   $("#st-cancel").textContent = "Отменить автопродление";
   $("#st-cancel").dataset.mode = "";
+  $("#st-cancel").hidden = !(s.active && s.autorenew);
   if (!s.active) {
     $("#st-label").textContent = "Подписка не оформлена";
     $("#st-text").textContent = stDefaultText;
-    $("#st-cancel").hidden = true;
+    $("#st-btn").textContent = stBtnDefault;
     return false;
   }
   $("#st-label").textContent = "Подписка активна";
-  $("#st-text").textContent = "Тариф «" + s.plan + "», доступ до " + s.until + ". " +
-    "Автоматических списаний нет: за день до конца срока бот напомнит о продлении.";
+  $("#st-text").textContent = "Тариф «" + s.plan + "», доступ до " + s.until + ". " + autoLine(s);
   $("#st-btn").textContent = "Продлить заранее";
-  $("#st-cancel").hidden = true;
   return true;
 }
 // После перехода на оплату приложение остаётся открытым в фоне, и на Android
 // оно не узнаёт о возвращении пользователя. Поэтому несколько минут спрашиваем сервер сами.
+// Оплата прошла, когда подписка активна и изменился срок или автопродление:
+// иначе при продлении заранее «успех» показывался бы сразу, до оплаты.
+const snapshot = () => me ? me.active + "|" + me.until + "|" + me.autorenew : "";
 let payWatch;
 function waitForPayment() {
   clearInterval(payWatch);
   const started = Date.now();
+  const before = snapshot();
   payWatch = setInterval(async () => {
     if (Date.now() - started > 5 * 60 * 1000) { clearInterval(payWatch); return; }
-    if (await loadStatus()) { clearInterval(payWatch); go("home"); toast("Оплата прошла, подписка активна"); }
+    if (await loadStatus() && snapshot() !== before) {
+      clearInterval(payWatch); go("home"); toast("Оплата прошла, подписка активна");
+    }
   }, 4000);
 }
 $("#st-cancel").addEventListener("click", () => {
   if ($("#st-cancel").dataset.mode === "bot") { openBot("status"); return; }
-  tg.showConfirm("Отключить автопродление? Деньги больше списываться не будут, доступ останется до конца оплаченного срока.", async ok => {
-    if (!ok) return;
-    try { await api("/api/cancel"); toast("Автопродление отключено"); loadStatus(); }
-    catch (e) { toast(e.message); }
-  });
+  cancelAuto();
 });
 document.addEventListener("visibilitychange", () => { if (!document.hidden) loadStatus(); });
 if (inTelegram) { try { tg.onEvent("activated", loadStatus); } catch (e) {} }
